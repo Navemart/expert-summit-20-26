@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Local fonts                                                        */
+/* Replace the placeholder files in /public/fonts with the real ones. */
+/* The site keeps working with system fallbacks until you do.         */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "RAG Sans Black";
+  src: url("/fonts/RAGSans-Black.woff2") format("woff2"),
+    url("/fonts/RAGSans-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Narkiss Block";
+  src: url("/fonts/NarkissBlock-Regular.woff2") format("woff2"),
+    url("/fonts/NarkissBlock-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Narkiss Block";
+  src: url("/fonts/NarkissBlock-Bold.woff2") format("woff2"),
+    url("/fonts/NarkissBlock-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand tokens — change these to restyle the whole site */
+  --background: #f7f5f1;
+  --foreground: #2c2e43;
+  --muted: #55534d;
+  --border: #dcd9cf;
+  --brand-primary: #4338ff;
+  --brand-secondary: #ff7a3d;
+  --accent: #12c9a3;
+  --card-dark: #2c2e43;
+
+  /* Only two typefaces in the system: RAG Sans Black for display, Narkiss
+     Block for everything else — including what used to be a separate
+     monospace face for technical/eyebrow text. */
+  --font-display: "RAG Sans Black", "Arial Black", "Narkiss Block", sans-serif;
+  --font-body: "Narkiss Block", "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-mono: "Narkiss Block", "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-accent: var(--accent);
+  --color-card-dark: var(--card-dark);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.page-shell {
+  width: calc(100% - 32px);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .page-shell {
+    width: calc(100% - 48px);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Numbers, dates, times and Q4-style tokens keep LTR reading order
+   inside the RTL page. */
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.chromatic {
+  position: relative;
+}
+
+.chromatic::before,
+.chromatic::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.55;
+}
+
+.chromatic::before {
+  color: var(--brand-primary);
+  transform: translate(2px, 1px);
+}
+
+.chromatic::after {
+  color: var(--brand-secondary);
+  transform: translate(-2px, -1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chromatic::before,
+  .chromatic::after {
+    display: none;
+  }
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+button:focus,
+a:focus {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand-primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+@keyframes kenburns {
+  0%,
+  100% {
+    transform: scale(1.05) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.35) translate(-3.5%, 3%);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 12s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-3%, 2%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
