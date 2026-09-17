@@ -44,11 +44,9 @@ export default function Home() {
             <Workshops className="lg:col-span-3" />
           </div>
 
-          {/* Row 3 — special guest, full-width */}
-          <SpecialGuest />
-
-          {/* Row 3b — price, fit, community & arrival */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {/* Row 3 — guest, price, fit, community & arrival */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <SpecialGuest />
             <Pricing />
             <WhoFor />
             <CommunityAndArrival />
