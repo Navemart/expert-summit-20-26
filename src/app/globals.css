@@ -1,33 +1,24 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Local fonts                                                        */
-/* Replace the placeholder files in /public/fonts with the real ones. */
-/* The site keeps working with system fallbacks until you do.         */
+/* Font (10.12, Nave): Discovery Fs is the ONLY font (design system v12). */
+/* Regular 400 + Demi-bold 600. Weight ranges map any font-black/bold   */
+/* to Demi-bold so nothing gets a fake bold.                            */
 /* ------------------------------------------------------------------ */
 @font-face {
-  font-family: "RAG Sans Black";
-  src: url("/fonts/RAGSans-Black.woff2") format("woff2"),
-    url("/fonts/RAGSans-Black.otf") format("opentype");
-  font-weight: 900;
+  font-family: "Discovery";
+  src: url("/fonts/Discovery_Fs-Regular.woff2") format("woff2"),
+    url("/fonts/Discovery_Fs-Regular.woff") format("woff");
+  font-weight: 100 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Narkiss Block";
-  src: url("/fonts/NarkissBlock-Regular.woff2") format("woff2"),
-    url("/fonts/NarkissBlock-Regular.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Narkiss Block";
-  src: url("/fonts/NarkissBlock-Bold.woff2") format("woff2"),
-    url("/fonts/NarkissBlock-Bold.otf") format("opentype");
-  font-weight: 700;
+  font-family: "Discovery";
+  src: url("/fonts/Discovery_Fs-Demibold.woff2") format("woff2"),
+    url("/fonts/Discovery_Fs-Demibold.woff") format("woff");
+  font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
@@ -43,12 +34,10 @@
   --accent: #12c9a3;
   --card-dark: #2c2e43;
 
-  /* Only two typefaces in the system: RAG Sans Black for display, Narkiss
-     Block for everything else — including what used to be a separate
-     monospace face for technical/eyebrow text. */
-  --font-display: "RAG Sans Black", "Arial Black", "Narkiss Block", sans-serif;
-  --font-body: "Narkiss Block", "Segoe UI", Arial, Helvetica, sans-serif;
-  --font-mono: "Narkiss Block", "Segoe UI", Arial, Helvetica, sans-serif;
+  /* One typeface in the system: Discovery (display = Demi-bold, body = Regular). */
+  --font-display: "Discovery", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Discovery", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "Discovery", "Arial Hebrew", Arial, sans-serif;
 }
 
 @theme inline {

@@ -36,7 +36,7 @@ export function Hero({ className }: { className?: string }) {
               as="span"
               className="font-light leading-[0.7] text-[26vw] sm:text-[15vw] md:text-[10vw] lg:text-[168px]"
               style={{
-                fontFamily: "Didot, 'Bodoni MT', 'Times New Roman', Georgia, serif",
+                fontFamily: "var(--font-display)",
               }}
             />
           </LTR>
